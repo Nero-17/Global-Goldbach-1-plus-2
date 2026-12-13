@@ -1,0 +1,9 @@
+*.aux
+*.out
+*.synctex.gz
+*.olean
+*.olean.*
+.lake/
+__pycache__/
+paper/main.log
+R051/proof/deps/

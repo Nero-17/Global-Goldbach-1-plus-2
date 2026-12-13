@@ -1,0 +1,40 @@
+P51Row.lean:99:6: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  r ≥ 0
+  0 ≤ q ≤ 5799999
+  p ≥ 0
+  2 ≤ o ≤ 2677530181743
+  17 ≤ m ≤ 174173970151
+  180456514561 ≤ m + o ≤ 2677530181760
+  m + o - 30*r ≥ 1
+  l ≥ 460
+  0 ≤ j ≤ 448
+  i ≥ 908
+  h ≥ 0
+  g ≥ 0
+  g - m - o ≤ 0
+  f ≥ 0
+  f - p ≥ 1
+  e ≥ 0
+  e - h ≥ 0
+  d ≥ 0
+  d - e - 907*f ≥ 1
+  c ≥ 0
+  17 ≤ a ≤ 181
+where
+ a := ↑b
+ c := ↑cnt
+ d := ↑threshold * ↑cnt
+ e := ↑cost
+ f := ↑threshold
+ g := ↑(rowStart tableWidth)
+ h := ↑(∑ k ∈ indices bits tableWidth, richertCharge (n - candidate b k) endpoint 17 weightEnd FiniteG3.weight)
+ i := ↑cheap.card
+ j := ↑squares.card
+ l := ↑(cheap \ squares).card
+ m := ↑(candidate b k)
+ o := ↑(n - candidate b k)
+ p := ↑(richertCharge (n - candidate b k) endpoint 17 weightEnd FiniteG3.weight)
+ q := ↑k
+ r := ↑((fun k => n - candidate b k) k)
+'Ideal.prefix51_wheel_card' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,13 @@
+BuchstabSwitchingK2.Core.ShiftedPrimesK2.Sets
+BuchstabSwitchingK2.FiniteSlabs.CoarseLinearBridge
+BuchstabSwitchingK2.FiniteSlabs.CoarseOrdinarySoundness
+BuchstabSwitchingK2.FiniteSlabs.OrdAuditChunks.OrdinaryAllChunks
+BuchstabSwitchingK2.FiniteSlabs.OrdBinsAndHeadsSound
+BuchstabSwitchingK2.FiniteSlabs.OrdinaryBudget
+BuchstabSwitchingK2.FiniteSlabs.SwAuditChunks.SwitchedAllChunks
+BuchstabSwitchingK2.Sieve.RealToRatBridge
+BuchstabSwitchingK2.TailPureGRH.EastTrackClosure
+GRHCompact.New.Main
+Mathlib
+Mathlib.Tactic.FieldSimp
+ProductPrefix180456514560

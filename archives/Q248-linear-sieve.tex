@@ -1,0 +1,312 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,microtype,fancyhdr}
+\definecolor{ink}{HTML}{163956}
+\definecolor{sea}{HTML}{08675F}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={A linear weight for the global 1+2 problem}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}THE GLOBAL \(1+2\) PROBLEM}
+\rhead{\small\color{ink}A linear weight}\cfoot{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\mainclaim}{For every even integer \(N\ge4\), at least
+\(N/(6\cdot10^{12}\log^2N)\) distinct primes \(p\) have the following property.
+The complement \(N-p\) is prime or the product of two distinct primes,
+and has a prime factor exceeding \(N^{3/10}\).}
+\newcommand{\kref}[2]{\href{https://github.com/Visio-Vanitas/buchstab-switching/blob/9ec62da6f397948f98a60e16ab9a62d982e5eaa2/k2/BuchstabSwitchingK2/#1.lean}{#2}}
+\newcommand{\crefsource}[2]{\href{https://github.com/change-of-basis-project/prime-plus-p2-grh-4e18/blob/386c0473ece2a12587eaa507856d592db79d7045/#1}{#2}}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{2pt}
+\setcounter{tocdepth}{1}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} A linear weight for the global \(1+2\) problem\par}
+\vspace{5pt}
+{\small 12 December 2026 \quad\textcolor{sea}{\textbullet}\quad Research note}
+\end{center}
+\begin{abstract}
+We give a uniform lower bound for the number of representations of an even
+integer as a prime plus a prime or a product of two distinct primes.
+We require the complement to have a prime factor exceeding the three-tenths
+power of the integer. The proof transfers published computer-assisted sieve
+estimates to a single linear weight.
+\end{abstract}
+\tableofcontents
+\section{Introduction}
+The available sieves use different levels and different smoothing functions.
+Extracting a single representation from each estimate loses the information
+needed to rule out squares or to control the larger factor. We instead keep
+the mass of the complements, with weight \((N-p)/N\).
+All logarithms are natural. We use the following nonvanishing input
+from \cite{grh}. For every Dirichlet character \(\chi\) of positive modulus,
+\(L(s,\chi)\ne0\) when \(\Re s>1/2\) and either \(\chi\) is nonprincipal
+or \(s\ne1\). The finite and analytic estimates used below are specified
+in Sections~\ref{sec:inputs} and~\ref{sec:global}.
+
+\medskip\noindent\textbf{Theorem~\ref{thm:main}.} \emph{\mainclaim}
+
+For instance, \(82=13+3\cdot23\) contributes a representation,
+whereas \(82=73+3^2\) is excluded. Figure~\ref{fig:mass} shows how the
+argument controls the loss from small factors on the analytic range.
+\begin{figure}[h]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(144,18)
+\put(0,12){\color{ink}\small Mass before removal}
+\put(144,12){\makebox(0,0)[r]{\small \(A(N)\)}}
+\put(0,6){\color{ink!22}\rule{90mm}{3.7mm}}
+\put(90,6){\color{sea}\rule{54mm}{3.7mm}}
+\put(45,2){\makebox(0,0){\small at most \(5/8\) removed}}
+\put(117,2){\makebox(0,0){\small at least \(3/8\) retained}}
+\end{picture}
+\caption{The only discarded products have both factors at most \(N^{3/10}\).
+Their total mass is bounded by counting unordered pairs of odd integers.}
+\label{fig:mass}
+\end{figure}
+
+The proof uses the certificate families of \cite{cb,k2} in their original
+ranges. A lower bound for their precision suffices. In particular, we do
+not need to approximate a continuous cutoff separately in each cell.
+
+\newpage
+\section{One weight and one comparison}
+Write \(m=N-p\) in sums over primes \(p\le N-2\).
+We write \(\Omega(m)\) for the number of prime factors with multiplicity.
+In the following definition \(q\) ranges over primes, each counted once.
+Brackets denote indicators and \(x_+=\max(x,0)\).
+
+\begin{definition}
+For \(m\ge2\) put
+\[
+ d:=\#\{q:q\mid m,\ q^{10}\le N^3\}+2\#\{q:q^2\mid m\},\qquad
+ t:=\#\{q:q\mid m,\ q^{10}>N^3\}.
+\]
+Define the integer weight
+\[
+ W_N(m):=2(2-d)_+-4[d=0,\ t=3]-2[d=1,\ t\ge2]-[d>2,\ m^2\le N].
+\]
+\end{definition}
+Four large prime factors would give \(m>N\), so \(t\le3\).
+A positive term has \(d\le1\) and is squarefree.
+If \(d=0\), then \(1\le t\le2\). If \(d=1\), then \(t\le1\).
+Conversely every prime and every product of two distinct primes scores
+at least two, except that a product of two small primes scores zero.
+Here and below a small prime is at most \(N^{3/10}\).
+
+For negative terms use the largest corresponding complement \(M\).
+The total negative contribution in absolute value, after division by \(N\),
+is at most
+\begin{equation}\label{eq:loss}
+ \frac1N\sum_{j=2}^M j\le\frac{9M^2}{16N}\le\frac9{16}.
+\end{equation}
+The first inequality reduces to \((M-4)^2\ge0\).
+The bound also holds if there are no negative terms.
+We shall estimate the mass
+\[
+ A(N):=\sum_{\substack{p\le N-2,\ p\ {\rm prime}\\
+ m\ {\rm squarefree},\ \Omega(m)\le2}}\frac mN .
+\]
+\begin{lemma}\label{lem:transfer}
+Suppose \(N\ge2628072000000\) is even and
+\begin{equation}\label{eq:input}
+ A(N)\ge\max\left\{\frac{N^{1/5}}5,\frac{N}{2\cdot10^{12}\log^2N}\right\}.
+\end{equation}
+Then \(\sum_p m W_N(m)\ge NA(N)/2\), and at least \(3A(N)/8\)
+distinct primes have the property in Theorem~\ref{thm:main}.
+\end{lemma}
+\begin{proof}
+A product of two small primes is at most \(N^{3/5}\).
+If it were even, then \(p=2\), whereas \(N-2>N^{3/5}\).
+There are at most \(N^{3/10}/2\) odd primes up to \(N^{3/10}\).
+Thus at most \(N^{3/5}/8\) unordered pairs of distinct primes are lost.
+Each has mass at most \(N^{-2/5}\). Their total mass is at most
+\(N^{1/5}/8\le5A(N)/8\). By \eqref{eq:loss} and \(A(N)>3\),
+\[
+ \frac1N\sum_p mW_N(m)\ge\frac34 A(N)-\frac9{16}\ge\frac12 A(N).
+\]
+For a binary representation take the larger prime as the complement.
+The two possible orders have combined mass at most one. A product
+representation cannot collide with a binary one at the same first prime.
+Consequently the retained mass is a lower bound for the number of distinct
+first primes after reordering.
+\end{proof}
+
+\newpage
+\section{The analytic input}\label{sec:inputs}
+We prove \eqref{eq:input} on the whole half-line. In each range we retain
+the numerical lower bound before selecting a prime.
+
+\paragraph{From \(2628072000000\) to \(4\cdot10^{18}\).}
+Rows 98 through 1004 of the \crefsource{docs/ledger.csv}{published ledger}
+in \cite{cb} cover the interval up to \(4002000000000000000\), with the
+right endpoint excluded. For each row the ordinary lower bound minus the
+switching upper bound is at least \(1/1000\) in units of \(N/6\) times the
+sieve product. The least difference is \(567615519/500000000000\)
+in row 489. The cutoff is at most 59. Adding all missing odd prime factors
+below 104 gives a lower bound \(\prod_{3\le q<104}(q-2)/(q-1)>3/20\),
+where the product is over primes.
+
+For clarity, in a row with endpoints \(a,b\) and cutoffs \(Z,Y\), the
+sifted complements have no prime factor below \(Z\) and \(N<b\le ZY^3\).
+The \crefsource{lean/OnePlusTwoGRH/Weighted.lean}{ordinary weights} subtract
+one half for each distinct prime divisor in \([Z,Y)\), and another half
+if its square divides \(m\) and its cube is below \(b\).
+If \(\Omega(m)\ge3\) and the second smallest factor is below \(Y\),
+these charges reach one, including when the two smallest factors coincide.
+Otherwise there are exactly three factors. The switching term charges one
+half if the least factor is below \(Y\), and one otherwise. Thus the
+\crefsource{lean/OnePlusTwoGRH/CellCert.lean}{two certified estimates}
+give
+\[
+ \sum_{\Omega(m)\le2}(\log p)\frac pN\frac mN\ge \frac{N}{40000}.
+\]
+On dividing by \(\log N\), each square contributes at most \(1/4\).
+Since \(\sqrt N>1600000\) and \(\log N<43\), we obtain
+\[
+ A(N)\ge\frac{N}{40000\log N}-\frac{\sqrt N}{4}
+ >\frac{N}{80000\log N}>\frac{N^{1/5}}5.
+\]
+This proves both bounds in \eqref{eq:input}.
+
+\paragraph{From \(4\cdot10^{18}\) to \(10^{25000}\).}
+The \kref{FiniteSlabs/CoverBridge}{fine cover} and the
+\kref{FiniteSlabs/Certs/CoarseChunk}{coarse cover} in \cite{k2} cover
+\([42.83,3685]\) and \([3684,57600]\) in \(\log N\).
+Indeed \(\log(4\cdot10^{18})>42.83\) and \(25000\log10<57600\).
+Take the cutoffs of any applicable cell. They satisfy
+\(1\le Z\le Y\) and \(N<ZY^3\).
+The \kref{FiniteSlabs/OrdinaryBudget}{ordinary sieve} takes \(p\nmid N\)
+and excludes factors of \(m\) up to \(Z\).
+Starting from one, subtract one half for every prime divisor in \((Z,Y]\)
+and one for every prime square dividing \(m\).
+Every prime dividing \(m\) is coprime to \(N\), since a common prime
+would have to equal \(p\).
+For \(m=qrs\) with \(Z<q\le Y<r<s\) the switching term charges
+another half. It charges one if \(Y<q<r<s\).
+A positive score therefore requires a squarefree complement with at
+most one factor up to \(Y\). Four factors would give \(m>ZY^3\),
+and three would exhaust the score.
+
+\newpage
+The \kref{FiniteSlabs/OrdinaryBudget}{fine ordinary} and
+\kref{FiniteSlabs/SwAuditChunks/SwitchedAllChunks}{switching bounds},
+and their \kref{FiniteSlabs/CoarseLinearBridge}{coarse counterparts},
+allow for the whole term \(m=1\).
+The certified difference is a positive integer divided by
+\(10^{10}\), the value of \kref{FiniteSlabs/CertTypes}{\texttt{SCALE}}.
+The volume is \(N/6\) or \(N/2\) times the sieve product.
+The two outer weights are \((\log p)m/N\) and
+\((\log p)pm/N^2\). Each is at most \((\log N)m/N\).
+Keeping the positive terms gives
+\begin{equation}\label{eq:product}
+ A(N)\ge\frac{N}{6\cdot10^{10}\log N}
+ \prod_{\substack{q\le Z,\ q\ {\rm prime}\\q\nmid N}}
+ \left(1-\frac1{q-1}\right).
+\end{equation}
+The positive total supplies a sifted complement exceeding one, so \(Z<N\).
+
+\paragraph{A finite product estimate.}
+Multiply the product in \eqref{eq:product} by
+\(\prod_{3\le q\le N}(1+1/q)\) over primes. Since \(N\) is even,
+inserting missing sieve factors for odd primes and then the corresponding
+combined factors for composite integers gives a lower bound
+\[
+ \prod_{j=3}^N\left(1-\frac{2}{j(j-1)}\right)=\frac{N+1}{3(N-1)}>\frac13.
+\]
+Expand the multiplier as a sum of reciprocals of products of subsets
+of the odd primes up to \(N\). Under these weights the mean logarithm
+of the subset product is
+\[
+ \sum_{3\le q\le N}\frac{\log q}{q+1}
+ \le\frac2N\sum_{q\le N}\left\lfloor\frac Nq\right\rfloor\log q
+ \le\frac2N\log(N!)\le2\log N.
+\]
+The middle inequality sums the logarithm of the product of distinct
+prime divisors of each integer. At most half the mass lies above \(N^4\).
+The remaining products are distinct integers, so their reciprocal sum is
+at most \(1+4\log N\). The multiplier is therefore at most
+\(2+8\log N<9\log N\). It follows that
+\[
+ A(N)>\frac{N}{162\cdot10^{10}\log^2N}>\frac{N}{2\cdot10^{12}\log^2N}.
+\]
+The last expression exceeds \(N^{1/5}/5\), since \(x^{4/5}/\log^2x\)
+is increasing here, \(\log(4\cdot10^{18})<43\), and
+\((4\cdot10^{18})^4>(4\cdot10^{11}\cdot43^2)^5\).
+
+\paragraph{The infinite tail.}
+For \(N\ge10^{25000}\), the \kref{TailPureGRH/TailPureGRH}{tail estimate}
+and the \kref{Sieve/RealToRatBridge}{switching comparison} of \cite{k2}
+give mass at least \(N/(100\log N)\) on \(\Omega(m)\le2\).
+The rational comparison extends to real weights by testing on singleton
+indicators and summing with nonnegative coefficients.
+The \kref{External/SmoothExplicitFormula/BochnerKernel}{Bochner kernel}
+vanishes on \([49/50,\infty)\) and is bounded by \(4.7\).
+Thus at least \(N/(470\log^2 N)\) primes have \(m>N/50\) and
+\(\Omega(m)\le2\). Removing squares leaves more than \(N/(940\log^2N)\)
+of them, since \(\sqrt N\ge(\log N)^4/384>940\log^2 N\).
+Hence \(A(N)>N/(47000\log^2 N)\), as required.
+
+\newpage
+\section{The full range}\label{sec:global}
+\begin{theorem}\label{thm:main}
+\mainclaim
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:transfer} and Section~\ref{sec:inputs} prove the assertion
+for \(N\ge2628072000000\). On the finite prefix it suffices to find one
+representation. Indeed \(x/\log^2x\) is increasing for \(x\ge8\),
+and \(\log(2628072000000)>28\). The cases 4 and 6 are immediate.
+
+For \(N\le564386325504\), use the binary certificate \cite{prefix}
+and choose the smaller prime first. Above this cutoff use the
+\crefsource{lean/FiniteG3/Wheel.lean}{wheel} and
+\crefsource{lean/FiniteG3/Budget.lean}{twelve budgets} of \cite{cb}.
+For the applicable row, \(p=b+30030k\) with \(17\le b\le181\)
+and \(0\le k<5800000\), so \(p\le174173970151<N/2\).
+The complement has no prime divisor below 17.
+The budgets give at least 908 candidates of charge below 628
+\cite{r48}. For three prime factors counted with multiplicity, the
+charge bound would give
+\((10^7)^{3\cdot512-627}\le m^{512}\le2677530181743^{512}
+<(10^7)^{909}\), by the
+\crefsource{lean/FiniteG2From3/Richert.lean}{Richert weights}.
+
+A square complement has a root in at most 32 classes modulo 30030 by
+the Chinese remainder theorem. Two nonnegative roots in the row
+differ by less than \(\sqrt{30030\cdot5800000}<14\cdot30030\).
+Each class therefore contains at most 14 roots.
+At least \(908-32\cdot14=460\) nonsquare candidates remain.
+Since \(m\ge N/2>N^{3/5}\) for even \(N\ge6\), any such product has
+a factor exceeding \(N^{3/10}\).
+\end{proof}
+The same argument proves a single integer inequality for all even \(N\ge4\),
+\[
+ \boxed{\displaystyle\sum_{p\le N-2,\ p\ {\rm prime}} (N-p)W_N(N-p)
+   \ \ge\ \frac{N^2}{4\cdot10^{12}\log^2 N}.}
+\]
+On the prefix the chosen term contributes at least one after division by
+\(N\), leaving \(7/16\) by \eqref{eq:loss}. Above it use Lemma~\ref{lem:transfer}.
+
+\paragraph{Example.}
+For \(N=82\) only 2 and 3 are small primes.
+The complements scoring four are \(79,77,71,65,59,53,41,35,29,23,11\).
+Those scoring two are \(69,51,39,21,15,3\).
+Only \(9\) scores minus one. Thus the integer sum is
+\(4\cdot543+2\cdot198-9=2559\).
+The complement 3 is exchanged with 79, leaving 16 distinct first primes.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{grh} GRHCompact, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/dep-lib-v1.3/lean/Migrated/lsernau/grh-lean/grh-compact_show_term/GRHCompact/New/Main.lean}{\texttt{New.grh}}, Lean 4.36 port in \texttt{dep-lib-v1.3}.
+\bibitem{cb} Change of Basis Project, \crefsource{docs/PROOF_OVERVIEW.md}{\emph{Prime plus \(P_2\) below \(4\cdot10^{18}\)}}, revision \texttt{386c0473}.
+\bibitem{k2} Buchstab Switching Project, \kref{AllEvenOnePlusTwo}{\emph{K2}}, revision \texttt{9ec62da6}.
+\bibitem{prefix} E. Glazer, \href{https://github.com/NanachiKyubey/goldbach-proofs/tree/af38618de681a372b3ef142c47d4d5944f0038ba/lean/Migrated/ternary-goldbach/elliotglazer/replay}{binary Goldbach product prefix through \(564386325504\)}.
+\bibitem{r48} \href{https://drive.google.com/file/d/1om2K1kJzBfft2PI7u8PbHiQbFBFOZET5/view}{Q248, R048}, Section 2 and files \texttt{SqRow.lean}, \texttt{SqCap.lean} and \texttt{SqResidue.lean}.
+\end{thebibliography}
+\endgroup
+\end{document}

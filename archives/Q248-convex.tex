@@ -1,0 +1,352 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=28mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\allowdisplaybreaks[2]
+\title{A single linear weight for the global \(1+2\) problem}
+\author{}
+\date{}
+\newcommand{\mainclaim}{For every even integer \(N\ge4\), at least
+\(N/(4\cdot10^{11}\log^2N)\) distinct primes \(p\) have the following property.
+The complement \(N-p\) is prime or the product of two distinct primes,
+and has a prime factor exceeding \(N^{3/10}\).}
+\newcommand{\kref}[2]{\href{https://github.com/Visio-Vanitas/buchstab-switching/blob/9ec62da6f397948f98a60e16ab9a62d982e5eaa2/k2/BuchstabSwitchingK2/#1.lean}{#2}}
+\newcommand{\crefsource}[2]{\href{https://github.com/change-of-basis-project/prime-plus-p2-grh-4e18/blob/386c0473ece2a12587eaa507856d592db79d7045/#1}{#2}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A single integer weight counts representations with a squarefree complement
+having at most two prime factors. An elementary finite product estimate
+and one cutoff suffice to transfer existing computer-assisted sieve
+bounds to this weight. The same cutoff gives a lower bound on the
+largest prime factor of the complement.
+\end{abstract}
+\begin{theorem}\label{thm:main}
+\mainclaim
+\end{theorem}
+All logarithms are natural. We write \(\Omega\) for the number of prime factors counted with multiplicity. We use the nonvanishing theorem \cite{grh}
+for Dirichlet characters of every positive modulus in the half-plane
+\(\Re s>1/2\), excluding \(s=1\) for a principal character. The other
+inputs are the quantitative ordinary and switched estimates in
+\cite{cb,k2}, twelve progression budgets from \cite{cb}, and the
+finite binary verification in \cite{prefix}. We specify the estimates
+below so that their role in the proof is explicit.
+\section{One weight and one cutoff}
+Write \(m=N-p\) in sums over primes \(p\le N-2\).
+
+In the following definition \(q\) ranges over primes, each counted once.
+Brackets denote indicators and \(x_+=\max(x,0)\).
+
+\begin{definition}
+For \(m\ge2\) put
+\[
+ d:=\#\{q:q\mid m,\ q^{10}\le N^3\}+2\#\{q:q^2\mid m\},\qquad
+ t:=\#\{q:q\mid m,\ q^{10}>N^3\}.
+\]
+Define the integer weight
+\[
+ W_N(m):=2(2-d)_+-4[d=0,\ t=3]-2[d=1,\ t\ge2]-[d>2,\ m^2\le N].
+\]
+\end{definition}
+Four large prime factors would give \(m>N\), so \(t\le3\).
+A positive score requires \(d\le1\) and is squarefree.
+For a positive term with \(d=0\), \(1\le t\le2\). If \(d=1\), then \(t\le1\).
+Conversely every prime and every product of two distinct primes scores
+at least two, except that a product of two small primes scores zero.
+Here and below a small prime is at most \(N^{3/10}\).
+
+Write
+\[
+ A(N)=\sum_{\substack{p\le N-2,\ p\ {\rm prime}\\m\ {\rm squarefree},\ \Omega(m)\le2}}\frac mN .
+\]
+\begin{lemma}\label{lem:transfer}
+The theorem and the bound
+\begin{equation}\label{eq:sum}
+ \sum_{p\le N-2,\ p\ {\rm prime}} (N-p)W_N(N-p)
+ \ge \frac{N^2}{2\cdot10^{11}\log^2 N}
+\end{equation}
+hold whenever
+\begin{equation}\label{eq:input}
+ A(N)\ge\max\left\{\frac85N^{1/5},
+               \frac{N}{25\cdot10^{10}\log^2 N}\right\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Discard all \(m^5\le N^3\). Every remaining complement counted by \(A(N)\)
+has a prime factor exceeding \(N^{3/10}\), and scores at least two.
+For \(M\) the largest integer with \(M^5\le N^3\), the loss is at most
+\[
+ \frac1N\sum_{j=2}^{M}j\le\frac{9M^2}{16N}
+ \le\frac9{16}N^{1/5}\le\frac{45}{128}A(N).
+\]
+The first inequality is \((M-4)^2\ge0\). Each retained term contributes
+at most one to \(A(N)\), so there are at least \(83A(N)/128\) distinct
+first primes. The same loss estimate also pays for negative scores.
+Indeed, pointwise on \(2\le m\le N\),
+\[
+ W_N(m)\ge2[m\ {\rm squarefree},\ \Omega(m)\le2]-2[m^5\le N^3].
+\]
+A negative score requires \(m^2\le N\), and a squarefree complement with
+at most two prime factors always has nonnegative score.
+The left side of \eqref{eq:sum} is consequently at least
+\(83NA(N)/64\). Substitution gives both claims.
+\end{proof}
+\section{The analytic input}\label{sec:inputs}
+We prove \eqref{eq:input} for every even \(N\ge2628072000000\). In each range we retain
+the numerical lower bound before selecting a prime.
+
+\paragraph{From \(2628072000000\) to \(4\cdot10^{18}\).}
+Rows 98 through 1004 of the \crefsource{docs/ledger.csv}{published ledger}
+in \cite{cb} cover the interval up to \(4002000000000000000\), with the
+right endpoint excluded. For the retained rows the ordinary lower bound minus the
+switching upper bound is at least \(1/1000\) in units of \(N/6\) times the
+sieve product. The least original difference over all 907 rows is \(567615519/500000000000\)
+in row 489. The cutoff is at most 59. Adding all missing odd prime factors
+below 104 gives a lower bound \(\prod_{3\le q<104}(q-2)/(q-1)>3/20\),
+where the product is over primes.
+
+For clarity, in a row with endpoints \(a,b\) and cutoffs \(Z,Y\), the
+sifted complements have no prime factor below \(Z\) and \(N<b\le ZY^3\).
+The \crefsource{lean/OnePlusTwoGRH/Weighted.lean}{ordinary weights} subtract
+one half for each distinct prime divisor in \([Z,Y)\), and another half
+if its square divides \(m\) and its cube is below \(b\).
+If \(\Omega(m)\ge3\) and the second smallest factor is below \(Y\),
+these \crefsource{lean/OnePlusTwoGRH/Pointwise.lean}{charges} reach one, including when the two smallest factors coincide.
+Otherwise there are exactly three factors. The switching term charges one
+half if the least factor is below \(Y\), and one otherwise. Thus the
+\crefsource{lean/OnePlusTwoGRH/CellCert.lean}{two certified estimates}
+give
+\[
+ \sum_{\Omega(m)\le2}(\log p)\frac pN\frac mN\ge \frac{N}{40000}.
+\]
+Each square costs at most \(43/4\), and each nonsquare costs at most
+\(43m/N\), since \(\log N<43\). Therefore
+\[
+ 43A(N)\ge N/40000-(43/4)\sqrt N\ge N/60000 ,
+\]
+using \(\sqrt N\ge1620000\). Thus \(A(N)\ge N/2580000\), which
+implies \eqref{eq:input} since \(2628072000000^4>(8\cdot2580000/5)^5\).
+
+\paragraph{Reducing the switching estimates to 141 rows.}
+We retain every ordinary lower bound and prove the required margin
+using only 141 switching estimates. Freeze the actual \(N\), the candidate primes \(p\)
+and the cutoffs \(Z,Y\). In the switching sum \(T\), replace only the
+weight of \(m=N-p\) by
+\[
+ \frac{m}{S^2}\max\{1,S-m\}\log\max\{1,S-m\}.
+\]
+Write \(T_N(S)\) for this sum. Thus \(T_N(N)=T\). For a retained row
+\([a,b)\) with switching bound \(U\), the same counting and pricing
+estimates give, for every integer \(a\le S<b\),
+\[
+ T_N(S)/2\le (S/6)V_N(Z)U,
+ \qquad V_N(Z)=\prod_{\substack{3\le q<Z\\q\ {\rm prime}\\q\nmid N}}
+                  \frac{q-2}{q-1}.
+\]
+We explain why \(N\) need not belong to this row. Each contributing
+triple \(m=qrs\), with \(Z\le q\le r\le s\) and \(r\ge Y\), has
+\(m<S<b\). To apply the \crefsource{lean/OnePlusTwoGRH/Hybrid/ReleaseInventory.lean}{geometric} or \crefsource{lean/OnePlusTwoGRH/Peak/Pages.lean}{page} covering lemma of \cite{cb} use the
+auxiliary integer \(m+1<b\), whose difference from \(m\) is coprime to
+every wheel modulus. This places the triple in a box. Count the triples
+in that box using the actual restrictions \(\ell\nmid N-qrs\) for wheel
+primes \(\ell\). The \crefsource{lean/OnePlusTwoGRH/Hybrid/RowPrice.lean}{pair bounds}
+carry a factor \(V_N(Z)/V_*(Z)\), where \(V_*(Z)\) includes all odd primes
+below \(Z\). The factor \(V_*(Z)\) in the
+\crefsource{lean/OnePlusTwoGRH/Hybrid/LowLedger.lean}{budget} cancels
+the denominator. The price bound uses only the box and \(S\). Indeed,
+\(d_0\le rs\le d_1\) gives \(qd_0/b\le m/S\le qd_1/a\).
+Thus the same sum of box bounds costs at most \(aV_N(Z)U/6\), as required.
+
+Since \(t\mapsto\max\{1,t\}\log\max\{1,t\}\) is convex,
+\(S^2T_N(S)\) is convex for \(S>0\). For consecutive retained rows separated by at least one omitted row,
+take \(A\) to be the last integer of the left row and \(B\) the
+first of the right. Every intervening row has the same cutoffs.
+For such a row with integer endpoints \(x,y\) (both included) and
+ordinary lower bound \(L\), it suffices to check, for \(t=x,y\),
+\[
+ (B-t)A^3U_A+(t-A)B^3U_B
+ \le (B-A)(L-1/1000)y^2(3t-2y).
+\]
+Both sides are affine in \(t\), and
+\(t^3-y^2(3t-2y)=(t-y)^2(t+2y)\ge0\). Applying the chord bound
+at \(t=N\) gives \(T/2\le (N/6)V_N(Z)(L-1/1000)\).
+The two rational comparisons hold on all 766 intervening rows of the
+ledger with the following retained indices.
+\begin{quote}\footnotesize\raggedright
+98, 104, 105, 111, 112, 118, 119, 125, 126, 132, 133, 137, 138, 145, 147, 148, 153, 157, 158, 163, 167, 168, 172, 177, 178, 183, 187, 188, 191, 194, 195, 199, 206, 207, 212, 218, 219, 224, 230, 231, 239, 242, 243, 247, 248, 257, 266, 267, 278, 285, 286, 295, 304, 305, 313, 323, 324, 331, 332, 345, 356, 357, 371, 381, 382, 390, 398, 406, 407, 420, 431, 432, 443, 453, 454, 465, 479, 490, 491, 513, 529, 530, 547, 568, 569, 582, 607, 608, 614, 615, 627, 637, 638, 642, 653, 664, 665, 675, 682, 691, 692, 700, 707, 713, 714, 718, 728, 729, 735, 744, 745, 749, 760, 770, 771, 781, 792, 793, 799, 806, 813, 814, 820, 828, 829, 840, 852, 857, 858, 868, 878, 889, 890, 895, 908, 922, 939, 940, 954, 974, 1004.
+\end{quote}
+
+\paragraph{From \(4\cdot10^{18}\) to \(10^{25000}\).}
+The \kref{FiniteSlabs/CoverBridge}{fine cover} and the
+\kref{FiniteSlabs/Certs/CoarseChunk}{coarse cover} in \cite{k2} cover
+\([42.83,3685]\) and \([3684,57600]\) in \(\log N\).
+Indeed \(\log(4\cdot10^{18})>42.83\) and \(25000\log10<57600\).
+Take the cutoffs of any applicable cell. They satisfy
+\(1\le Z\le Y\) and \(N<ZY^3\).
+The \kref{FiniteSlabs/OrdinaryBudget}{ordinary sieve} takes \(p\nmid N\)
+and excludes factors of \(m\) up to \(Z\).
+Starting from one, subtract one half for every prime divisor in \((Z,Y]\)
+and one for every prime square dividing \(m\).
+Every prime dividing \(m\) is coprime to \(N\), since a common prime
+would have to equal \(p\).
+For \(m=qrs\) with \(Z<q\le Y<r<s\) the switching term charges
+another half. It charges one if \(Y<q<r<s\).
+A positive score therefore requires a squarefree complement with at
+most one factor up to \(Y\). Four factors would give \(m>ZY^3\),
+and three would exhaust the score.
+
+
+The \kref{FiniteSlabs/OrdinaryBudget}{fine ordinary} and
+\kref{FiniteSlabs/SwAuditChunks/SwitchedAllChunks}{switching bounds},
+and their \kref{FiniteSlabs/CoarseLinearBridge}{coarse counterparts},
+allow for the whole term \(m=1\).
+The certified difference is a positive integer divided by
+\(10^{10}\), the value defined on line 25 of \kref{FiniteSlabs/CertTypes}{\texttt{SCALE}}.
+The volume is \(N/6\) or \(N/2\) times the sieve product.
+The two outer weights are \((\log p)m/N\) and
+\((\log p)pm/N^2\). Each is at most \((\log N)m/N\).
+Keeping the positive terms gives
+\begin{equation}\label{eq:product}
+ A(N)\ge\frac{N}{6\cdot10^{10}\log N}
+ \prod_{\substack{q\le Z,\ q\ {\rm prime}\\q\nmid N}}
+ \left(1-\frac1{q-1}\right).
+\end{equation}
+The positive total supplies a sifted complement exceeding one, so \(Z<N\).
+
+\paragraph{An elementary product estimate.}
+Let \(S\) be any set of odd primes up to \(N\). We claim that
+\begin{equation}\label{eq:finiteproduct}
+ \prod_{q\in S}\left(1-\frac1{q-1}\right)\ge\frac6{25\log N}
+ \qquad(\log N\ge24).
+\end{equation}
+Multiply by \(\prod_{q\in S}(1+1/q)\).
+Inserting the missing odd integers up to \(N\) decreases the resulting
+product. The product over \(3,5,\ldots,2k+1\) telescopes to
+\[
+ \prod_{i=1}^{k}\left(1-\frac2{2i(2i+1)}\right)
+ =\frac{k+1}{2k+1}>\frac12 .
+\]
+
+For a finite set \(T\) of primes and \(u\le4\log N\) put
+\[
+ H(T,u)=\sum_{\substack{1\le j\le N^4\\p\nmid j\ (p\in T)}}
+             \frac{(u-\log j)_+}{j}.
+\]
+If \(q\) is a prime outside \(T\), separating the multiples of \(q\) gives
+\[
+ H(T,u)=H(T\cup\{q\},u)+q^{-1}H(T,u-\log q).
+\]
+The terms with \(qj>N^4\) vanish. For \(S\cap T=\varnothing\), induction
+on \(|S|\) therefore gives
+\[
+ H(T,u)\ge \prod_{q\in S}(1+1/q)
+       \left(u-\sum_{q\in S}\frac{\log q}{q+1}\right).
+\]
+Indeed, the empty case uses \(j=1\). For \(q\in S\) apply the assertion
+with \(S\setminus\{q\}\) to both sums in the recurrence.
+
+Take \(T=\{2\}\) and \(u=4\log N\). For odd \(j\ge3\) in the sum,
+\(\log(j/(j-2))\ge2/j\), so
+\[
+ (u-\log(j-2))^2-(u-\log j)^2\ge4(u-\log j)/j .
+\]
+Thus \(H(\{2\},u)\le u+u^2/4\). On the other hand,
+\[
+ \sum_{q\in S}\frac{\log q}{q+1}
+ \le \frac2N\sum_{q\in S}\left\lfloor\frac Nq\right\rfloor\log q
+ \le \frac2N\log(N!)\le2\log N .
+\]
+Here the product of the distinct prime divisors of each integer divides
+that integer. We obtain
+\(\prod_{q\in S}(1+1/q)\le2+2\log N\le25\log N/12\), proving
+\eqref{eq:finiteproduct}.
+
+Applied to \eqref{eq:product}, this gives \(A(N)\ge
+N/(25\cdot10^{10}\log^2N)\). This bound also exceeds \((8/5)N^{1/5}\).
+Indeed \(x^{4/5}/\log^2 x\) is increasing here, \(\log(4\cdot10^{18})<43\)
+and \((4\cdot10^{18})^4>(4\cdot10^{11}\cdot43^2)^5\).
+
+\paragraph{The infinite tail.}
+For \(N\ge10^{25000}\), the \kref{TailPureGRH/TailPureGRH}{tail estimate}
+with its \kref{TailPureGRH/EastTrackClosure}{B-side estimate},
+the \kref{Sieve/WeightedSmoothedSwitching}{rational switching inequality}
+and the \kref{Sieve/RealToRatBridge}{coefficient comparison} of \cite{k2}
+give mass at least \(N/(100\log N)\) on \(\Omega(m)\le2\),
+with weight \((\log p)\Phi(p/N)\) for primes \(p<N\).
+The rational comparison extends to real weights by testing on singleton
+indicators and summing with nonnegative coefficients.
+The \kref{External/SmoothExplicitFormula/BochnerKernel}{Bochner kernel}
+vanishes on \([49/50,\infty)\) and is bounded by \(4.7\).
+Hence at least \(N/(470\log^2 N)\) terms have \(m>N/50\) and
+\(\Omega(m)\le2\). Removing the squares leaves more than \(N/(940\log^2N)\)
+terms, since \(\sqrt N\ge(\log N)^4/384>940\log^2 N\).
+Their mass exceeds \(N/(47000\log^2 N)\). This proves \eqref{eq:input}.
+
+\section{The finite prefix}\label{sec:global}
+\begin{proof}[Proof of Theorem~\ref{thm:main} and \eqref{eq:sum}]
+By Lemma~\ref{lem:transfer} and Section~\ref{sec:inputs} it remains to
+consider \(4\le N<2628072000000\). A single representation with the
+specified factor suffices for the count. Indeed \(N/\log^2 N<4\cdot10^{11}\)
+by separating \(N<65536\) and \(N\ge65536\). Negative terms in the
+weighted sum have \(m^2\le N\); as before their absolute contribution
+is at most \(9N/16\).
+
+For \(N\le257765925888\), the binary certificate \cite{prefix} gives
+a representation with the larger prime as complement. Its contribution
+is at least \(N\), since \(N/2>N^{3/10}\). The remaining \(7N/16\)
+suffices for \eqref{eq:sum}, using \(\log N>1\) below \(65536\)
+and \(\log N>8\) above it.
+
+For the remaining integers use the
+\crefsource{lean/FiniteG3/Wheel.lean}{wheel} and
+\crefsource{lean/FiniteG2From3/Rows.lean}{twelve budgets} of \cite{cb}, based on \href{https://github.com/Visio-Vanitas/buchstab-switching/pull/27}{the wheel certificates of SomeoneKong}.
+For the applicable row, \(p=b+30030k\) with \(17\le b\le181\)
+and \(0\le k<5800000\), so \(p\le174173970151<7N/10\).
+The complement has no prime divisor below 17.
+Subtracting the total charge bound divided by 628, rounded down,
+from each row's prime count leaves at least 908 candidates of charge below
+628. The minimum occurs for \(b=29\), where the
+\crefsource{lean/FiniteG3/Row29/Sift.lean}{count} and
+\crefsource{lean/FiniteG3/Row29/Witness.lean}{budget} give
+\(1217392-\lfloor763952334/628\rfloor=908\) \cite{r48}. For three prime factors counted with multiplicity, the
+charge bound would give
+\((10^7)^{3\cdot512-627}\le m^{512}\le2677530181743^{512}
+<(10^7)^{909}\), by the
+\crefsource{lean/FiniteG2From3/Richert.lean}{Richert weights}.
+
+A square complement has a root in at most 32 classes modulo 30030 by
+the Chinese remainder theorem. Two nonnegative roots in the row
+differ by less than \(\sqrt{30030\cdot5800000}<14\cdot30030\).
+Each class therefore contains at most 14 roots.
+At least \(908-32\cdot14=460\) nonsquare candidates remain.
+Each satisfies \(m>3N/10>N^{3/5}\), and therefore has a prime
+factor exceeding \(N^{3/10}\). Even a single term leaves
+\((3/5-9/16)N=3N/80\) after paying for negative terms. Since
+\(\log N>22\) and \(N<2628072000000\), this proves \eqref{eq:sum}.
+\end{proof}
+\paragraph{Example.}
+For \(N=82\) only 2 and 3 are small primes.
+The complements scoring four are \(79,77,71,65,59,53,41,35,29,23,11\).
+Those scoring two are \(69,51,39,21,15,3\).
+Only \(9\) scores minus one. Thus the integer sum is
+\(4\cdot543+2\cdot198-9=2559\).
+There are 16 qualifying first primes since the complement 3 has no large factor.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{grh} GRHCompact, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/dep-lib-v1.3/lean/Migrated/lsernau/grh-lean/grh-compact_show_term/GRHCompact/New/Main.lean}{\texttt{New.grh}}, Lean 4.36 port in \texttt{dep-lib-v1.3}.
+\bibitem{cb} Change of Basis Project, \crefsource{docs/PROOF_OVERVIEW.md}{\emph{A Kernel-Checked Finite-Range Chen-Type Theorem under GRH}}, revision \texttt{386c0473}.
+\bibitem{k2} Z. Luo, X. Song and Contributors from Million Youth's Goldbach Organization, \kref{AllEvenOnePlusTwo}{\emph{A Lean 4 Formalization of the \(1+2\) Problem under Dirichlet GRH for \(N\ge4\times10^{18}\)}}, revision \texttt{9ec62da6}.
+\bibitem{prefix} E. Glazer, \href{https://github.com/NanachiKyubey/goldbach-proofs/tree/af38618de681a372b3ef142c47d4d5944f0038ba/lean/Migrated/ternary-goldbach/elliotglazer/replay}{binary Goldbach product prefix through \(257765925888\)}.
+\bibitem{r48} \href{https://drive.google.com/file/d/1om2K1kJzBfft2PI7u8PbHiQbFBFOZET5/view}{Q248, R048}, Section 2 and files \texttt{SqRow.lean}, \texttt{SqCap.lean} and \texttt{SqResidue.lean}.
+\end{thebibliography}
+\endgroup
+\end{document}
+
+

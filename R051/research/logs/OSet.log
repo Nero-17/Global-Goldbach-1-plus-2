@@ -1,0 +1,12 @@
+OSet.lean:89:21: error: Application type mismatch: The argument
+  ht
+has type
+  0 < t
+but is expected to have type
+  ?m.961 ≠ 0
+in the application
+  div_eq_iff ht
+OSet.lean:97:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲

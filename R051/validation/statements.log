@@ -1,0 +1,28 @@
+theorem Ideal51.first_primes : ∀ (N : ℕ),
+  4 ≤ N →
+    Even N →
+      ↑N / (4 * 10 ^ 11 * Real.log ↑N ^ 2) ≤
+        ↑{p ∈ Finset.Icc 2 N |
+              Nat.Prime p ∧
+                (Nat.Prime (N - p) ∨ ∃ q r, Nat.Prime q ∧ Nat.Prime r ∧ q < r ∧ N - p = q * r) ∧
+                  ∃ q, Nat.Prime q ∧ q ∣ N - p ∧ N ^ 3 < q ^ 10}.card :=
+fun N hN he => Ideal.count_first_primes N (Ideal51.quantitative_all_reduced N hN he).left
+theorem Ideal51.quantitative_all_reduced : ∀ (N : ℕ),
+  4 ≤ N →
+    Even N →
+      ↑N / (4 * 10 ^ 11 * Real.log ↑N ^ 2) ≤
+          ↑{m ∈ Finset.Icc 2 N | Nat.Prime (N - m) ∧ Ideal.good m ∧ Ideal.big N m}.card ∧
+        ↑N ^ 2 / (2 * 10 ^ 11 * Real.log ↑N ^ 2) ≤
+          ∑ m ∈ Finset.Icc 2 N, if Nat.Prime (N - m) then ↑m * ↑(Ideal.weight N m) else 0 :=
+fun N hN he => Ideal51.quantitative_of_interval Ideal51.actual N hN he
+theorem Ideal51.goldbach_distinct_reduced : ∀ (N : ℕ),
+  4 ≤ N →
+    Even N →
+      (∃ p q, Nat.Prime p ∧ Nat.Prime q ∧ N = p + q) ∨
+        ∃ p q r, Nat.Prime p ∧ Nat.Prime q ∧ Nat.Prime r ∧ q < r ∧ N = p + q * r :=
+fun N hN he => Ideal.strict_from_sieve hN (Ideal51.quantitative_all_reduced N hN he).right
+def Ideal.weight : ℕ → ℕ → ℤ :=
+fun N m => Ideal.score N m (Ideal.charge N m) (Ideal.largeFactors N m).card
+'Ideal51.first_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideal51.quantitative_all_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ideal51.goldbach_distinct_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]

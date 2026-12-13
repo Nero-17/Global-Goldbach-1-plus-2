@@ -1,0 +1,188 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=28mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,etoolbox}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  bookmarksdepth=2,
+  pdftitle={The global 1+2 Goldbach conjecture},
+  pdfauthor={Nero Ziyu Li and Zihao Shen},
+  pdfsubject={Explicit sieve bounds for a prime plus a squarefree almost prime},
+  pdfkeywords={Goldbach problem, Chen's theorem, linear sieve}
+}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newenvironment{restated}[2]{\par\medskip\noindent\textbf{#1~\ref{#2}.}\itshape}{\par\medskip}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\li}{li}
+\allowdisplaybreaks[2]
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\setcounter{tocdepth}{1}
+\title{The global \(1+2\) Goldbach conjecture}
+\author{
+  Nero Ziyu Li\textsuperscript{1}\thanks{Both authors contributed equally.} and Zihao Shen\textsuperscript{2}\footnotemark[1]\\[0.5ex]
+  \footnotesize\itshape\textsuperscript{1}Department of Mathematics, Imperial College London, London SW7 2AZ, United Kingdom\\
+  \footnotesize\href{mailto:ziyu.li2@unswalumni.com}{z5222549@zmail.unsw.edu.au},
+  \href{mailto:ziyu.li21@imperial.ac.uk}{ziyu.li21@imperial.ac.uk}\\
+  \footnotesize\itshape\textsuperscript{2}Mathematical Institute, University of Oxford, Oxford OX2 6GG, United Kingdom\\
+  \footnotesize\href{mailto:zihao.shen@bnc.ox.ac.uk}{zihao.shen@bnc.ox.ac.uk}}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+In 1966, Chen exhibited that every sufficiently large even integer is the sum of a prime and an integer with at most two prime factors. We prove that every even integer \(N\geq4\) is the sum of a prime and either a prime or a product of two distinct primes.
+\end{abstract}
+
+\medskip
+{\footnotesize\noindent\textit{2020 Mathematics Subject Classification.} 11P32, 11N36, 11Y35.\par}
+{\footnotesize\noindent\textit{Keywords.} Goldbach problem, Chen's theorem, linear sieve.\par}
+\tableofcontents
+
+\section{Introduction}
+
+In June 1742, Goldbach wrote to Euler:
+\begin{center}
+\itshape
+Es scheinet wenigstens da\ss{} eine jede Zahl die gr\"osser ist als 2\\
+ein aggregatum trium numerorum primorum sey.
+\end{center}
+\noindent In English, \textquotedblleft It seems, at least, that every integer
+greater than two can be written as a sum of three primes.''
+Goldbach counted \(1\) as a prime. In his reply of
+30 June, Euler recalled Goldbach's earlier conjecture about expressing
+even integers as sums of two primes \cite{Correspondence}.
+
+Brun's sieve showed that every sufficiently large even integer is a
+sum of two integers with at most nine prime factors each \cite{Brun}.
+In 1948, R\'enyi obtained a prime summand and bounded the number of
+prime factors of the other summand by an absolute constant \cite{Renyi}.
+
+In 1966, Chen announced that two prime factors suffice in the second
+summand for every sufficiently large even integer. His 1973 proof
+combined a weighted sieve with a second sieve that bounded the
+contribution from primes \(p\) for which \(N-p\) has three prime factors
+\cite{Chen1966,Chen}. Li and Liu showed that when the second summand
+is composite, its prime factors \(r\le q\) can be chosen with
+\(r\le q^{0.9}\) \cite{LiLiu}. Explicit estimates give related
+representations for all even integers \(N\ge4\) if more prime factors
+are allowed in the second summand \cite{JS,Johnston,Aquila}.
+
+Bordignon, Johnston and Starichkova made the linear sieve explicit and
+proved that \(N>\exp(\exp(32.7))\) suffices \cite{BJS}.
+Using estimates from the critical-line location of zeros of Dirichlet
+\(L\)-functions, Bordignon and Starichkova obtained \(N>\exp(\exp(14))\)
+\cite{BS}, and Hubbard reduced \(14\) to \(13.375\) \cite{Hubbard}.
+Even the latter threshold lies far above \(4\cdot10^{18}\), up to which
+Oliveira e Silva, Herzog and Pardi verified that every even integer
+greater than two is a sum of two primes \cite{Goldbach}.
+
+\subsection*{Main result}
+
+\begin{restated}{Theorem}{thm:main}
+\input{global-statement.tex}
+\end{restated}
+
+The problem is to keep the lower sieve bound positive from the end of
+the verification through to a point where the explicit linear sieve
+works on a half-line.  In Section~\ref{sec:finite} one set of weights
+is used throughout \(\log N\ge42.83\).  The ordinary sieve is applied
+to \(N-p\).  Grouping the progression errors by their primitive
+character preserves cancellation before absolute values are taken.
+The switch to \(N-qrs\) removes the products of three primes.  Two Abel
+summations keep the sign of the integrated short-prime error, and a
+common bound for the Selberg collision factor controls the principal
+switched term.  The same comparison of the ordinary and switched
+estimates proves positivity on the whole half-line: every constant
+that looked like a range cutoff is the value at \(\log N=42.83\) of a
+continuous quantity, so the upper boundary \(4600\) of earlier versions
+no longer occurs.  Section~\ref{sec:global} joins this sieve argument
+to the binary verification.  Figure~\ref{fig:coverage} shows the
+overlap.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(137,33)
+\put(40,4){\vector(1,0){94}}
+\put(126,0){\footnotesize \(\log N\)}
+\put(46,2){\line(0,1){5}}
+\put(84,2){\line(0,1){5}}
+\put(46,0){\makebox(0,0)[r]{\footnotesize \(\log 4\)}}
+\put(84,0){\makebox(0,0)[r]{\footnotesize \(42.83\)}}
+\put(0,26){\footnotesize Binary verification}
+\put(0,19){\footnotesize Weighted sieve}
+\put(46,27){\line(1,0){38}}
+\put(84,20){\vector(1,0){38}}
+\put(46,27){\circle*{1.8}}\put(84,27){\circle*{1.8}}
+\put(84,20){\circle*{1.8}}
+\put(88,29){\makebox(0,0)[b]{\footnotesize \(\log(4\cdot10^{18})\)}}
+\end{picture}
+\caption{The binary verification reaches \(\log(4\cdot10^{18})>42.83\), where the weighted sieve begins. The sieve argument now covers the whole half-line. The horizontal scale is schematic.}
+\label{fig:coverage}
+\end{figure}
+
+\subsection*{Analytic inputs and verification}
+
+We use the theorem that every zero of \(\zeta(s)\) or of a primitive
+Dirichlet \(L(s,\chi)\) in \(0<\Re s<1\) has real part \(1/2\).
+The precise Lean declarations are
+\texttt{riemannHypothesis} and
+\texttt{LFunction\_eq\_zero\_re\_of\_isPrimitive} in Alp\"oge's formal
+proof \cite{Alpoge}. This theorem supplies the zero-location
+input for the explicit estimates in both sieve ranges.
+
+The finite-range argument uses directed arithmetic for specific
+inequalities in Section~\ref{sec:finite}, including the ordinary
+conductor, the marked Selberg square and the nonprincipal switched
+term. The numerical supplement provides the verification files for
+the finite-range comparisons \cite{auxiliaryCertificate}.
+The coefficient certificate and the extension lemmas of
+Section~\ref{sec:finite} reduce the positivity statement to one
+polynomial identity and four explicit comparisons on the half-line;
+the auxiliary certificate remains only for \(42.83\le\log N\le300\) and
+for the printed constants derived from it. The critical-line
+statements enter through the fixed formal proof \cite{Alpoge}.
+
+\input{finite-sieve}
+
+\section{Proof of the global theorem}\label{sec:global}
+
+\begin{theorem}\label{thm:main}
+\input{global-statement.tex}
+\end{theorem}
+\begin{proof}
+Let \(N\ge4\) be even. If \(N\le4\cdot10^{18}\), the binary
+verification of Oliveira e Silva, Herzog and Pardi \cite{Goldbach}
+gives \(N=p+q\). Since \(42.83<\log(4\cdot10^{18})\), a larger \(N\)
+satisfies \(\log N>42.83\), and the \hyperref[thm:finite]{half-line
+theorem} supplies a representation.
+Both the binary and the sieve representation yield a prime together
+with either a prime or a product of two distinct primes.
+\end{proof}
+
+\section*{Use of generative AI}
+Anthropic Claude Code assisted with exploratory sieve work and
+numerical computations. OpenAI Codex assisted with deriving and
+checking arguments, implementing and testing numerical certificates,
+preparing the manuscript and formalising parts of the proof in Lean.
+
+\section*{Acknowledgements}
+\addcontentsline{toc}{section}{Acknowledgements}
+We thank the contributors to the \textit{Our Proof} project for
+their work on proof checking and Lean formalisation.
+
+\patchcmd{\thebibliography}{\section*{\refname}}
+  {\section*{\refname}\addcontentsline{toc}{section}{\refname}\small}
+  {}{\PackageError{goldbach}{Could not add references to the contents}{}}
+\bibliographystyle{unsrt}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,70 @@
+% In the notation of ordinary.tex, after the treatment of S, before summing the blocks.
+\paragraph{Counting square charges.}
+For \(q\ge Z\) prime and \(q^3<N\), put \(x=N/q^2\).
+Write \(j=(N-p)/q^2\) when \(q^2\mid N-p\).
+Then \(1\le j<x\), and both \(j\) and \(N-q^2j=p\) are coprime to 210.
+The latter prime is at least \(Z\ge19\).
+At \(2\) only one residue is allowed. At \(\ell=3,5,7\) there are
+\(\ell-2\) choices unless \(\ell\mid N\), in which case there are
+\(\ell-1\) choices. The extra factor
+\((\ell-1)/(\ell-2)\) occurs also in \(V_N/V_*\).
+By the Chinese remainder theorem the number of such candidates divided by
+\(V_N\) is at most
+\[
+ \frac{15}{V_*}\left(\frac x{210}+1\right)
+ \le \frac{0.073x}{V_*},
+ \qquad x>N^{1/3}>13000 .
+\]
+Thus the normalized half-charge is at most
+\[
+ \frac{3\cdot 0.073\log N}{4V_* q^2}.
+\]
+For \(N\ge B_o\) this fits each old geometric allowance with
+\(q^3<B_o\), since \(\log N<43\) and \(\log B_o>28\).
+For \(N<B_o\) the original estimates apply.
+
+\paragraph{Paying for new squares.}
+Use the actual cutoff \(N+1\) in the pointwise inequality.
+This is allowed since \(N<ZY^3\), and \(q^3<N+1\) implies \(q^3<N\)
+by parity. We consider the right extension \(B_o\le N\) within the
+same run of fixed \(Z,Y\). The ledger gives
+\(B_o/A_o\ge1.0007\) and \(N/B_o\le1.8\).
+Write \(v=B_o^{1/3}\), \(t=(N/B_o)^{1/3}\). At most
+\((v(t-1)+2)/2\) odd integers lie between \(v\) and \(tv\).
+The total new normalized half-charge is therefore at most
+\[
+ \frac{3\cdot0.073\log N}{8V_*v}\left(t-1+\frac2v\right).
+\]
+
+Keep the factor \(1/\sqrt N\) in the square-root error for \(S\).
+For \(k\) odd primes below \(Z\), of product \(P\), the resulting
+improvement in the normalized lower bound is at least
+\[
+ C\left(\frac1{\sqrt{A_o}}-\frac1{\sqrt N}\right),\qquad
+ C=6\left[\frac35-\frac{115}{386}+\frac1{16}
+ +2^k\left(\frac{25}{193}\log P-\frac1{16}\right)\right].
+\]
+Indeed the original denominator was \(\lfloor\sqrt{A_o}\rfloor\)
+and the original logarithm sum was at least \(\log P\).
+Now \(\sqrt{B_o/A_o}-1\ge 1/5000\ge 2/v\).
+Concavity gives \(1-t^{-3/2}\ge t-1\) on \(1\le t\le5/4\)
+by checking both ends. Thus the improvement is at least
+\[
+ \frac C{v^{3/2}}\left(t-1+\frac2v\right).
+\]
+It covers the entire new charge, by the following bounds.
+\[
+\begin{array}{c|rrrr}
+ Z& C\ \mathrm{lower}&B_o^{1/6}\ \mathrm{upper}
+ &V_*\ \mathrm{lower}&\log N\ \mathrm{upper}\\\hline
+ 19&561&159&.2416&31\\
+ 23&1464&266&.228&43\\
+ 29&3475&465&.217&43\\
+ 41\text{--}59&44263&1261&.180&43
+\end{array}
+\]
+For the first column of bounds use \(\log P\ge 0.69\lfloor\log_2P\rfloor\).
+For \(Z=19\) the run ends by \(1.6\cdot10^{13}\).
+In each row \(C/B_o^{1/6}>3\cdot0.073\log N/(8V_*)\).
+Hence the original ordinary lower bound holds without subtraction
+when the square cutoff is \(N+1\).

@@ -1,0 +1,16 @@
+Sun Dec 13 16:10:46 UTC 2026
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+PASS BGapConditional 9.36
+PASS BGapInterval 9.39
+PASS BGapCell 9.39
+PASS SqRepresent 9.44
+PASS SqResidue 9.48
+PASS SqRow 9.56
+PASS SqLight 9.56
+PASS SqCap 9.62
+PASS BVolume 9.94
+PASS SqAdapter 9.9
+PASS 383 R051 replays and JPrimes reachability
+PASS 154 CB replays and 12574 CB cache digests
+PASS 3 axiom reports 13111 rows ba89a8e9c5943d26046c419a5a5539c1d24f187183e79e5ac227b1295c92a9cb
+Sun Dec 13 16:10:59 UTC 2026

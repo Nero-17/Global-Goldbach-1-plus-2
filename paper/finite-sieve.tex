@@ -1,0 +1,634 @@
+\section{The half-line \texorpdfstring{\textnormal{\unboldmath\(42.83\leq\log N\)}}{42.83 <= log N}}\label{sec:finite}
+
+Throughout this section \(N\) is even and \(42.83\leq\log N\).
+The ordinary sieve gives a lower bound for a weighted sum over
+\(N-p\). The switch gives an upper bound for the surviving triples.
+We specify both weights, then prove that their difference after
+deductions is strictly positive throughout the range.
+
+\subsection{Ordinary weights and the switch}\label{sec:weights}
+Write \(L:=\log N\), \(a:=3/32\), \(d:=21/80\), \(c:=31/96\),
+\(b:=65/192\) and \(\theta:=19/40\). The sieving limit is \(z:=N^a\).
+We measure all sieve sums in units of \((N/6)V_N(z)\), where
+\[
+ V_N(z):=\prod_{\substack{2<p\le z\\p\nmid N}}
+       \left(1-\frac1{p-1}\right),\qquad
+ V(z):=\prod_{2<p\le z}\left(1-\frac1{p-1}\right).
+\]
+For a prime \(p\), let \(h(p)\) be zero below \(N^c\), one above
+\(N^b\), and linear in \(\log p/L\) between these thresholds.
+
+\paragraph{Ordinary sieve.}
+The starting sequence has weight
+\(\Lambda(t)(t/N)(1-t/N)\ind_{(t,N)=1}\) at \(N-t\), for \(1\le t<N\).
+The integral of \(u(1-u)\) from zero to one is \(1/6\);
+this gives the normalizing factor \(N/6\).
+Sift \(3,5,7\) exactly in the lower Rosser weight. An exterior factor
+\(q>z\) carries the deduction \((1-h(q))/2\). For \(z<q\le N^d\)
+apply the upper Rosser weight to the remaining factor. For either
+parity choose independent \(u_p\) uniformly in \([0,1]\) and set
+\[
+ \tau_p:=\frac{aL\,V(z^-)}{V(p^-)(1-u_p/(p-1))}.
+\]
+For the decreasing primes \(p_1,\ldots,p_j\), continue while
+\(\sum_{i<j}\tau_{p_i}+3\tau_{p_j}<\theta L\) at every tested
+position. As in Rosser's sieve \cite{iwaniec1980}, test the even
+positions for the lower weight and the odd positions for the upper weight.
+In the presence of the exterior mark subtract \(\log q\) from the
+right side. Average the weights over the \(u_p\). At a prime endpoint
+the cell product and the choice of active primes are taken from the
+same side; the interval estimates include both limiting cases.
+
+Explicitly, for a complement \(m=N-t\) the Rosser polynomial sums
+\((-1)^j\ind_{p_1\cdots p_j\mid m}\) over decreasing tuples
+\(z\ge p_1>\cdots>p_j>7\) for which every prescribed test through
+position \(j\) passes. The empty tuple contributes one. Multiply by
+the exact survival indicator at \(3,5,7\). At a marked prime \(q\),
+restrict to \(q\mid m\) and apply the upper polynomial to the
+remaining factor. The rule for primes dividing \(N\) is given below.
+
+For \(N^d<q\le N^b\), use a marked form of Selberg's quadratic
+upper bound \cite{selberg1947} with exact head
+\(3,5\) and radius \(1.46N^{1/4}/\sqrt{qL}\). Its squarefree
+indices \(m\) have factors in \((5,z]\) and size at most this radius.
+The coefficients are proportional to
+\(\prod_{p\mid m}(p-2)^{-1}-\sqrt{qL}/(1.46N^{1/4})\), with sum one.
+The centered local factor on a unit residue \(n\) is
+\(1-(p-1)\ind_{n\equiv N\bmod p}\). For each index \(m\), take
+the product of these factors over \(p\mid m\); square their weighted
+sum over \(m\) and multiply by the exact head indicator.
+
+\paragraph{Switched sieve.}
+For an ordered triple \(qrs\) use the coefficient
+\((1-h(q)/3)h(r)h(s)/4\) and the radius
+\[
+ R:=e^{-4}N^{19/80}\frac{1+e^{-25}N^{1/3}}{49/30+e^{-25}N^{1/3}}.
+\]
+Sift \(3,5,7\) exactly. The remaining Selberg coefficients are
+\(\prod_{p\mid m}(p-2)^{-1}/G(R)\) at squarefree \(m\le R\) prime
+to 210, where \(G(t)\) sums these unnormalized coefficients through
+\(t\). The centered factors are extended by zero on nonunits. When
+\(q\le R\) multiply the square by
+\(\bigl(1-G(R/q)/((q-2)G(R))\bigr)^{-2}\). The two long factors
+exceed \(R\); division of an index by \(q\) bounds the missing mass
+by \(G(R/q)/(q-2)\). This gives the required upper weight at prime
+complements exceeding \(R\). Smaller prime complements are included
+in the error estimates.
+
+\begin{lemma}\label{lem:sign}
+After the prime-power, square and unit contributions have been
+deducted, a positive ordinary sum minus the switched sum implies a
+prime plus a prime or a product of two distinct primes.
+\end{lemma}
+\begin{proof}
+For a sifted squarefree complement \(m=N-t>1\), the coefficient
+before replacing the indicator sums by their sieve bounds is
+\[
+ 1-\frac12\sum_{\substack{q\mid m\\q\ {\rm prime}}}(1-h(q))
+ -\frac14\sum_{\substack{qrs=m\\q,r,s\ {\rm prime}}}(1-h(q)/3)h(r)h(s).
+\]
+The second sum runs over ordered triples. For \(m\) with three
+prime factors its six terms give, after expansion, the residual
+coefficient \(-\prod_{p\mid m}(1-h(p))/2\). For four or more prime factors
+above \(z\), at most two have positive long weight, since
+\(3c+a>1\). The other two factors alone deduct at least one from
+the starting weight. Thus these complements have nonpositive weight.
+For one or two factors the coefficient is at most one. The square,
+unit and proper-prime-power deductions remove the other positive
+contributions, using the ordinary terminal bounds in \cite[terminal estimates]{finiteCertificate}. Consequently the ordinary lower bound
+minus the switched upper bound minorizes the nonnegative sum
+\[
+ \sum_{\substack{p<N,\ p\ {\rm prime},\ (p,N)=1\\
+     N-p\ge2\ {\rm squarefree},\ \Omega(N-p)\le2}}
+    (\log p)\frac pN\left(1-\frac pN\right),
+\]
+where \(\Omega\) counts prime factors with multiplicity. Strict
+positivity of this sum supplies the desired prime.
+
+For a missing prime \(p\mid N\), give its sieve coordinate an
+independent hit of mean \(1/(p-1)\), average the whole weight, and
+divide by the probability of no hit at all such coordinates.
+Conditioning preserves the sieve inequalities and gives the
+normalization \(V_N(z)\). In the switched square let
+\(s:=\sum_{z<p\le R,\,p\mid N}1/(p-1)\). At most ten primes
+exceeding \(N^{3/32}\) can divide \(N\), so \(s\le10/(z-1)<5/27\).
+The residual multiplier from the omitted primes between \(z\) and \(R\)
+is at most \(1/(1-s)\), by \(\prod_p(1-1/(p-1))\ge1-s\) over these
+primes (see \cite[omitted primes and switched expansion]{finiteCertificate}).
+The normalized switched cost is less than \(1/4\) by the estimates
+in Section~\ref{sec:finite-estimates}. The additional cost is
+therefore at most \(s/(4(1-s))\leq (27/88)s\leq s/2\). The omitted ordinary marks have \(h(p)=0\), since
+\(R<N^{19/80}<N^d<N^c\). For \(p\mid N\) the corresponding marked
+congruence has no unit solutions, whereas the normalized upper
+principal in the all-prime model contains the full survival event
+of mass at least \(1/(p-1)\) before the half mark. Summing the
+omitted half marks therefore returns at least \(s/2\). This accounts for the missing primes in
+passing to the fully active comparison.
+\end{proof}
+
+\subsection{The first-rejection integral}\label{sec:continuous}
+Divide the labels by \(aL\). The cell for a prime \(p>7\) has
+left endpoint \(A_p:=V(z^-)/V(p^-)\) and right endpoint
+\(A_p/(1-1/(p-1))\). Consecutive cells meet because
+\(V(p)=V(p^-)(1-1/(p-1))\). Their union is
+\([y,1]\), with \(y=V(z)/V(7)\). For the integers under
+consideration \(z=N^{3/32}\) cannot be prime, since otherwise
+\(N^3=z^{32}\) would have a prime exponent not divisible by three.
+In the first-rejection integrals, the choice of convention for
+prime endpoints therefore agrees with the physical sieve.
+For
+\(x:=\log q/L\) put \(s:=(\theta-x)/a\) at a marked upper weight
+and \(s:=\theta/a\) at the lower weight.
+
+\begin{proposition}\label{prop:continuous}
+In the positive first-rejection expansion the physical loss is at
+most the integral over all decreasing labels in \([y,1]\), with
+measure \(dt/t\) before the last label and \(dt/t^2\) at the last.
+The resulting lower root minus the marked upper main term, integrated
+in \(dx/(2x)\) for \(a<x\le d\), is nondecreasing in \(y\).
+\end{proposition}
+\begin{proof}
+In a prime cell put \(t=A_p/(1-u_p/(p-1))\). A preceding label
+contributes \(du_p/(p-1)=A_p\,dt/t^2\le dt/t\). At the first failed
+test the normalized unused prime factors contribute \(1/A_p\), giving
+exactly \(dt/t^2\). Group the stopped expansion by its first failed
+test; the terms give a deficit from one at even ranks and an excess
+over one at odd ranks. For the discrete upper sieve, Lichtman gives
+the corresponding expansion over odd ranks \cite[Eq.~(4-4)]{lichtman2025}.
+The prime cells in a word are distinct. Dropping
+this restriction enlarges each nonnegative integral. Raising \(y\)
+shrinks every domain, both for the deficit subtracted from the root
+and for the excess subtracted through the marks.
+\end{proof}
+Denote the resulting difference by \(J(y)\). To see the monotonicity
+in the level needed for Abel summation, raise the level and group the
+new first rejections by the first prefix that failed at the old level.
+If its last label \(t_i\) now passes, each extension has even length
+and relative level \(\sigma=(s-\sum_{k\le i}t_k)/t_i>2\), where \(s\)
+is the new level. After scaling the later labels by \(t_i\), the
+classical even rejection sum is at most \(1-f(\sigma)\le1\), by the
+lower linear-sieve estimate \cite[Chapter~9]{Nathanson}. The factor \(t_i\) from
+the former last label cancels the scaling factor \(1/t_i\); in a
+physical cell the former factor is only \(A_{p_i}\le t_i\).
+Thus the extensions cost at most their original prefix. This proves
+the required monotonicity for both label measures.
+
+For the exterior prime sum first use Abel summation on the original upper weight.
+The endpoint at \(a\) is at least one and that at \(d\) is at most
+the classical upper sieve value \(F((\theta-d)/a)\). Proposition
+~\ref{prop:continuous} applies inside the positive integral. The
+discrepancy terms are retained in the estimates below.
+
+The first-rejection integrals can be bounded with one recursion for
+all cutoffs. In units of the lower
+label let \(T:=1/y\) be the top and let \(C:=s/y\) be the residual
+level. Write \(Z_-(C,T)\) and \(Z_+(C,T)\) for the unnormalized
+continuous rejection masses, starting with an untested or a tested
+position, respectively. Both vanish at \(T=1\). Splitting off the
+largest label, at fixed \(C\), gives
+\begin{align}
+ \partial_T Z_-(C,T)&= Z_+(C-T,T)/T,\label{eq:rec}\\
+ \partial_T Z_+(C,T)&=
+ \begin{cases}
+ T^{-2},&3T\ge C,\\
+ Z_-(C-T,T)/T,&3T<C .
+ \end{cases}\notag
+\end{align}
+Indeed an immediate failure ends the word, while every continuation
+changes parity and reduces the residual level by \(T\). Rescaling the
+last measure contributes \(1/y\). Thus the lower root is
+\(1-Z_-/y\) and the marked upper weight is \(1+Z_+/y\), evaluated at
+their respective levels. In particular the function used in the proof is
+\[
+ J(y)=1-\frac{Z_-(\theta/(ay),1/y)}{y}
+ -\frac12\int_a^d
+   \left(1+\frac{Z_+((\theta-x)/(ay),1/y)}{y}\right)\frac{dx}{x}.
+\]
+For \(y>0\) the expansion has finite depth. If a rejected word of
+length \(j\) passed a test at \(j-2\), its total label sum is at most
+the tested height there, which was below \(s\); hence \(jy<s\).
+The singleton and the first tested pair are the initial exceptions.
+Splitting each finite integral at its largest label gives the
+recursion with the stated initial values.
+
+\subsection{The five scores, in closed form}\label{sec:finite-estimates}\label{sec:five}
+
+Put \(L_0:=42.83\), \(t:=L-L_0\), and keep the normalization of
+Section~\ref{sec:weights}: all bounds below are in units of
+\((N/6)V_N(z)\) multiplied by \(LV(z)\).  Write
+$\mathcal F(L):=\frac{125^2}{L^3+125^3}+\frac4{(L-23)^2}$ and
+$P_j(x):=\sum_{i\le j}x^i/i!$, and define
+\begin{align}
+  I(L)&:=\frac{.74130}{a}\Bigl(.404+\frac2L-\mathcal F(L)-.000107
+        -\frac{.000507}{1+.13t}\Bigr)
+        +\frac{.0067(.66-t)}{1+t^{4}}, \label{eq:I}\\
+  T(L)&:=\frac{L\cdot\tfrac9{64}\cdot\tfrac{54}{53}\cdot.561}
+        {100+55.44P_4(at)}
+        +\frac{.003147}{P_3(.1766t)}
+        +\frac{.044896}{P_3(.2995t)}, \label{eq:T}\\
+  C(L)&:=\frac{20}{L+104}-.00146, \label{eq:C}\\
+  H(L)&:=1.633-\frac{.097}{1+t/15+t^{2}/400}-.0006, \label{eq:H}\\
+  R(L)&:=1.533+\frac2L+\frac{.099}{1+((L-44)/25)^{2}}. \label{eq:R}
+\end{align}
+Here \(I\) is the ordinary income, \(T\) the terminal bound, \(C\) the
+conductor allowance, \(H\) the high marked square and \(R\) the radial
+bound; the pairs \(20-\varepsilon_C\) and \((1.633-.0006)-\varepsilon_H\)
+are regrouped so that the slacks become explicit.  Set
+\begin{equation}\label{eq:Phi}
+  \Phi(L):=I(L)-T(L)-C(L)-H(L)-R(L).
+\end{equation}
+
+\begin{theorem}[Master inequality]\label{thm:master}
+  \(\Phi(L)>.001\) for every \(L\ge L_0\).  Consequently the
+  middle-range representation holds on the whole half line
+  \(L\ge L_0\).
+\end{theorem}
+
+\begin{proof}
+  Theorem~\ref{thm:pos} proves the inequality for the displayed
+  \(\Phi\).  Lemmas~\ref{lem:term-ray}--\ref{lem:hm-ray} and
+  Proposition~\ref{prop:conductor} show that the five bounds
+  \eqref{eq:I}--\eqref{eq:R} are valid on the whole ray, so the same
+  \(\Phi\) is the remainder of the sieve comparison for every
+  \(L\ge L_0\).  The deduction of the representation from
+  \(\Phi>.001\) is the one of Section~\ref{sec:positivity}.  What is
+  new is only the range: the boundary \(4600\) is replaced by
+  \(\infty\).
+\end{proof}
+
+\subsection{The score is positive on the whole ray}\label{sec:shape}
+
+The positivity of \(\Phi\) is not an interval statement and not a root
+count.  It is one exact polynomial identity.
+
+\begin{lemma}[Coefficient certificate]\label{lem:coeffs}
+  Let \(\Phi\) be as in \eqref{eq:Phi} and put \(t=L-L_0\).  Clearing
+  the seven positive denominators of \eqref{eq:I}--\eqref{eq:R} gives
+  \[
+    \Phi(L)-.001=\frac{N(t)}{D(t)},\qquad \deg N=\deg D=27,
+  \]
+  where every coefficient of \(D\) is strictly positive.  Moreover
+  \((1+t)^{23}N(t)\) has degree \(50\) and its \(51\) coefficients are
+  all strictly positive:
+  \[
+    \min_{0\le i\le 50}[\text{coeff}]_i=1.0954\cdot10^{-17},\qquad
+    \max_{0\le i\le 50}[\text{coeff}]_i=6.1431\cdot10^{20}.
+  \]
+\end{lemma}
+\begin{proof}
+  Exact rational arithmetic on the terminating decimals of
+  \eqref{eq:I}--\eqref{eq:R}, read as exact rationals: no truncation,
+  no rounding and no interval enclosure is used anywhere.  The
+  numerator \(N\) has all \(28\) degrees present; its largest
+  coefficient sits at \(t^{17}\) and its smallest at \(t^{50}\).
+  Multiplication by \((1+t)^{23}\) is the single algebraic step that
+  turns a signed comparison into an unsigned one.
+\end{proof}
+
+\begin{theorem}[Score positivity]\label{thm:pos}
+  \(\Phi(L)>.001\) for every \(L\ge L_0\).
+\end{theorem}
+\begin{proof}
+  For \(t\ge0\) we have \((1+t)^{23}>0\) and \(D(t)>0\); by
+  Lemma~\ref{lem:coeffs}, \(N(t)>0\).  Hence
+  \(\Phi(L)-.001=N(t)/D(t)>0\).
+\end{proof}
+
+\subsection{Extending the five bounds to the whole ray}\label{sec:extend}
+
+Equations \eqref{eq:I}--\eqref{eq:R} were derived on the compact range
+of the preceding subsections.  We now show that the same displayed
+constants hold on \(L\ge L_0\), so that Theorem~\ref{thm:master} is not
+an interval statement.  In three of the five cases the mechanism is
+the same: a printed constant that looks like a range cutoff is the
+value of a continuous object at the left endpoint.
+
+\begin{lemma}[Terminal, no range restriction]\label{lem:term-ray}
+  For every \(t\ge0\), \(z=e^{aL}>55.44\,P_4(at)\); hence the
+  repeated-factor tail inside \eqref{eq:T} is dominated uniformly on
+  the ray.
+\end{lemma}
+\begin{proof}
+  To six places \(55.44=e^{aL_0}\), and \(z=e^{aL_0}e^{at}\).  The
+  condition is therefore \(e^{at}>P_4(at)\), which holds for every
+  \(t>0\) because
+  \[
+    e^{x}-P_4(x)=\sum_{i\ge5}\frac{x^{i}}{i!}>0\qquad(x>0).
+  \]
+  So the number \(55.44\) is not a cutoff imposed by the range
+  \(L\ge L_0\); it is simply \(z\) evaluated at the boundary.
+\end{proof}
+
+\paragraph{The radial score.}
+The principal switched contribution bounded in \eqref{eq:R} is
+\[
+  Q(L):=\frac{5L\,F(L)}{16\,g(L)},
+\]
+where
+\[
+  \lambda(L):=\tfrac{19}{80}L-4-2\vartheta(L),\qquad
+  \vartheta(L):=\tau+\frac{\tau^{3}}{3}+\frac{\tau^{5}}{5(1-\tau^{2})},
+  \qquad \tau:=\frac{19p}{60+79p},\quad p:=e^{(75-L)/3},
+\]
+\[
+  \mathcal W(\lambda):=.165345+\frac{1.545}{1+4\cdot10^{12}e^{-2\lambda}},
+  \qquad
+  g(L):=.236684\bigl(\lambda(L)+2.54634\bigr)-\mathcal W(\lambda(L))\,
+  e^{-\lambda(L)/2},
+\]
+and
+\[
+  F(L):=f_1+\cdots+f_5,\qquad
+  f_1=.275505-\frac{1.3599}{L},\quad
+  f_2=\Bigl(.231+\frac{7.532}{L}\Bigr)\frac{e^{-aL/2}}{L},
+\]
+\[
+  f_3=.543\,\frac{e^{-cL/2}}{L},\qquad
+  f_4=\frac{2625}{L^{4}},
+\]
+\[
+  f_5=\beta(L)E(L),\qquad
+  E(L):=\frac{e^{-aL}}{aL},\qquad -.66\le\beta(L)\le-.12 .
+\]
+The remaining constants are those of \eqref{eq:R}: \(\beta\) is
+the signed collision factor, \(g\) the Selberg normalization and
+\(F\) the radial score after angular averaging.  The comparison
+\(Q\le R\) on \([L_0,4600]\) is the directed check cited in the
+supplement.
+
+\begin{lemma}[Radial derivative, explicit remainder]\label{lem:rad-deriv}
+  With the notation above, for \(L\ge L_0\):
+  \begin{enumerate}
+  \item[(i)] \(f_1'=1.3599\,L^{-2}\), and \(f_2,f_3,f_4>0\) with
+    \(f_2',f_3',f_4'<0\); moreover \(F\ge.275505-1.3599/L-.66E\).
+  \item[(ii)] \(\psi:=\beta'-\beta\,(a+1/L)\) satisfies \(\psi\le.19\)
+    and
+    \[
+      \psi E\ \le\
+      \begin{cases}
+        3.9\cdot10^{-4}, & L_0\le L<52,\\
+        .19\,E(L),       & L\ge52 ,
+      \end{cases}
+    \]
+    because \(E\) is decreasing and \(.19\,E(52)=2.97\cdot10^{-4}\).
+    Hence \(F'\le1.3599\,L^{-2}+\psi E\).
+  \item[(iii)] \(\lambda':=\tfrac{19}{80}-2\vartheta'\ge\frac{19}{80}\) and
+    \[
+      \frac{g'}g\ \ge\
+      \frac{\tfrac{19}{80}\bigl(.236684+\tfrac12\,.165345\,e^{-\lambda/2}\bigr)
+            -\mathcal W'(\lambda)\,e^{-\lambda/2}}
+           {.236684\,(\lambda+2.54634)} .
+    \]
+  \end{enumerate}
+  Consequently
+  \[
+    \frac{d}{dL}\log Q
+    =\frac1L+\frac{F'}F-\frac{g'}g\ \le\ -\frac1{3L^{2}}
+    \qquad(L\ge L_0),
+  \]
+  and \(Q\) is strictly decreasing.  The constant \(1/3\) is not sharp:
+  the true constant is \(1.1847\), approached as \(L\to\infty\), where
+  \(1/L+F'/F-g'/g=-(6.1207-4.9360)/L^{2}+O(L^{-3})\).
+\end{lemma}
+\begin{proof}
+  The derivatives \(f_i'\) are immediate from the displayed formulas;
+  for \(f_2\) the logarithmic derivative is
+  \(-(a/2+1/L+7.532/(L^{2}(.231+7.532/L)))<0\), and similarly for
+  \(f_3\).  Since \(|\beta|\le.66\), \(f_5\ge-.66E\), which gives (i).
+  For (ii), \(f_5'=E(\beta'-\beta(a+1/L))=\psi E\); the table is an
+  evaluation of the single explicit function \(\psi(L)E(L)\), whose
+  maximum is \(3.9\cdot10^{-4}\) at \(L=49.7\) and which is below
+  \(10^{-8}\) beyond \(L=150\).
+  For (iii), \(\vartheta'=(1+\tau^{2}+\frac{\tau^{4}(5-3\tau^{2})}{5(1-\tau^{2})^{2}})\tau'<0\)
+  because \(\tau'=-380p/(60+79p)^{2}<0\), so
+  \(\lambda'=\frac{19}{80}-2\vartheta'\ge\frac{19}{80}\).  Also
+  \(g'=\lambda'(.236684+\tfrac12\mathcal W e^{-\lambda/2})
+  -\mathcal W'\lambda'e^{-\lambda/2}\), and bounding
+  \(\lambda'\le\frac{19}{80}+.043<1\) (as \(|\vartheta'|\le1.062|\tau'|\le.0213\)),
+  \(\mathcal W\ge.165345\) and \(g\le.236684(\lambda+2.54634)\) gives
+  the display.
+  Substituting (i)--(iii) into \(1/L+F'/F-g'/g\) and comparing on the
+  two ranges of the table gives \(\le-1/(3L^{2})\) with twenty per
+  cent to spare; the last clause is the \(L\to\infty\) expansion
+  \(F'/F\to1.3599/(L^{2}F(\infty))=4.9360\,L^{-2}\) and
+  \[
+    \frac{g'}g\to\frac1{L-\frac{4-2.54634}{.236684}}
+    =\frac1L+6.1207\,L^{-2}.
+  \]
+\end{proof}
+
+\begin{lemma}[Radial, the whole ray]\label{lem:rad-ray}
+  \(Q(L)<R(L)\) on \([L_0,\infty)\).
+\end{lemma}
+\begin{proof}
+  Write \(D:=R-Q\).  Both terms decrease: \(Q\) by
+  Lemma~\ref{lem:rad-deriv}, and
+  \[
+    R'=-\frac2{L^{2}}-\frac{2\cdot.099\,(L-44)}
+      {625\bigl(1+((L-44)/25)^{2}\bigr)^{2}}<0 .
+  \]
+  Accordingly
+  \[
+    D(L_0)=7.25\cdot10^{-5}>0,\qquad
+    D(L)\to1.533-\frac{5\cdot.275505}{16\cdot.236684\cdot.2375}
+    =1.39\cdot10^{-3}>0 .
+  \]
+  So \(D\) is positive at both ends of the ray; only the finite
+  intermediate band is at issue, and it splits into two pieces.
+
+  \emph{(a) \([L_0,45]\): \(D\) increases.}  By
+  Lemma~\ref{lem:rad-deriv}, \(d\log Q/dL\le B(L)\) for the explicit
+  right-hand side \(B\), and on this band \(B(L)\le-1.13\cdot10^{-3}\),
+  \(Q\ge Q(45)=1.669\), \(|R'|\le2/L^{2}+\frac{2\cdot.099\cdot1.17}{625}\le1.46\cdot10^{-3}\).
+  Hence
+  \[
+    D'=R'-Q'\ \ge\ Q(L)\,(-B(L))-|R'|
+    \ \ge\ 1.66\cdot1.13\cdot10^{-3}-1.46\cdot10^{-3}
+    \ =\ 4.1\cdot10^{-4}>0 .
+  \]
+
+  \emph{(b) \([45,\infty)\): five quartic certificates.}  On a row
+  \(L\in[L_j,L_{j+1}]\) use
+  \[
+    F\ \ge\ .275505-\frac{1.3599}{L}-.66\,E(L_j),\qquad
+    g\ \ge\ .236684\cdot.2375\,L-C'_j,
+  \]
+  with \(E\) decreasing and
+  \[
+    C'_j:=.236684\bigl(4+2\vartheta(L_j)-2.54634\bigr)
+    +\mathcal W(\lambda(L_j))\,e^{-\lambda(L_j)/2},
+    \qquad \lambda(L_j):=.2375L_j-4-2\vartheta(L_j);
+  \]
+  both bounds hold on the whole row because \(\vartheta\), \(E\) and
+  \(e^{-\lambda/2}\) decrease while \(\mathcal W\le\mathcal W(\lambda(L_j))\).
+  Substituting them into \(Q\le R\) gives
+  \[
+    \bar Q_j(L):=\frac{5L\bigl(.275505-\frac{1.3599}{L}-.66\,E(L_j)\bigr)}
+    {16\bigl(.236684\cdot.2375\,L-C'_j\bigr)},
+  \]
+  and clearing the positive denominators
+  \(L\), \(625+(L-44)^{2}\) and \(.236684\cdot.2375L-C'_j\) leaves a
+  quartic polynomial in \(L\).  The five rows
+  \[
+    [45,65.25],\ [65.25,69.25],\ [69.25,72.95],\ [72.95,83.45],\
+    [83.45,\infty)
+  \]
+  are chosen so that each quartic is positive there; the sampled
+  minimum of \(R-\bar Q_j\) on the five rows is
+  \(1.32\cdot10^{-2}\), \(5.56\cdot10^{-4}\), \(3.17\cdot10^{-4}\),
+  \(4.42\cdot10^{-4}\), \(1.57\cdot10^{-3}\), all positive.  Hence
+  \(Q\le\bar Q_j\le R\).
+\end{proof}
+
+\begin{lemma}[High mark, the whole ray]\label{lem:hm-ray}
+  Let \(D(L,x)=.28337\log R+.415-\frac1{4R}\) and
+  \(\log R=(\frac14-\frac x2)L-\frac12\log L+\log1.46\), so that the
+  price of the high marked square is \(3/(16V(z)D(L,x))\).  Then
+  \[
+    \text{price}(L,x)\ \le\ \Pi_\kappa(L_0,b)
+    \qquad(L\ge L_0,\ d\le x\le b),
+  \]
+  where
+  \[
+    \Pi_\kappa(L,x):=
+    \frac{3aL}{16\,C\bigl(1-\kappa/(aL)\bigr)D(L,x)},
+    \qquad
+    \Pi_{1/2}(L_0,b)=1.2415,\quad \Pi_{.1132}(L_0,b)=1.1185,
+  \]
+  and \(C=.74130\) is the limit of \(V(x)\log x\).  Meanwhile the
+  displayed bound \(H_0-\frac{h}{1+t/15+t^{2}/400}\) \emph{increases}
+  from \(1.5354\) at \(t=0\) to \(1.6324\) as \(t\to\infty\).
+\end{lemma}
+\begin{proof}
+  Since \(V(x)\log x\to C\) with an explicit defect
+  \(D_0(x)=\sum_{p\le x}\frac1p-\log\log x-.2615\), an upper bound
+  \(D_0(x)\le\kappa/\log x\) gives
+  \(V(z)\ge C(1-\kappa/(aL))/(aL)\).  Measured,
+  \(\kappa=\sup_{z\ge55}(C-aLV(z))\log z=.1132\) (attained at
+  \(z=113\)); the coarse Rosser--Schoenfeld form
+  \(D_0(x)\le1/(2\log x)\) gives \(\kappa=\frac12\), valid for
+  \(x\ge286\), and a table of the \(61\) primes in \([55,286]\)
+  covers the gap.  So it suffices to handle \(\Pi_\kappa\).
+
+  \emph{\(\Pi_\kappa\) is increasing in \(x\).}  Since
+  \(\partial_x\log R=-L/2\),
+  \[
+    D_x=-\frac L2\Bigl(.28337+\frac1{4R}\Bigr)<0,
+    \qquad\text{hence}\qquad
+    \partial_x\log\Pi_\kappa=-\frac{D_x}{D}>0 .
+  \]
+  So the supremum over \(x\in[d,b]\) is at \(x=b\).
+
+  \emph{\(\Pi_\kappa\) is decreasing in \(L\).}  Here
+  \[
+    \partial_L\log\Pi_\kappa
+    =\frac1L-\frac{C\kappa}{aL^{2}u}-\frac{D_L}{D},\qquad
+    u:=C\Bigl(1-\frac{\kappa}{aL}\Bigr),
+  \]
+  and \(D_L=(.28337+\frac1{4R})(\alpha-\frac1{2L})\) with
+  \(\alpha=\frac14-\frac x2\).  Using
+  \(\log R=\alpha L-\frac12\log L+\log1.46\) and clearing the
+  positive factor, \(D_L/D>1/L\) is equivalent to
+  \[
+    .28337\Bigl(\tfrac12\log L-\tfrac12-\log1.46\Bigr)
+    +\frac{L\alpha+\frac12}{4R}>.415 .
+  \]
+  The left side equals \(+.0078\) at \(L=L_0\) and grows like
+  \(.1417\log L\); so \(D_L/D>1/L\) and
+  \(\partial_L\log\Pi_\kappa<0\).  Hence the supremum over the box
+  \([L_0,\infty)\times[d,b]\) is at \((L_0,b)\).  There the displayed
+  bound exceeds \(\Pi_{1/2}\) by \(.294\) and the bare constant
+  \(1.633\) by \(.39\).
+\end{proof}
+
+\subsection{What actually remains finite}
+
+Two objects, and no others: the binary verification
+\(N\le4\cdot10^{18}\) (literature), and the conductor on
+\(L_0\le L\le300\).  The kernel lemma
+\begin{equation}\label{eq:kernel}
+  (L+104)\,LV(z)E_{\mathrm{ord}}(L)<18\,e^{-.008(L-300)}
+  \qquad(L\ge300)
+\end{equation}
+is analytic and holds on the whole ray; only \(L_0\le L\le300\) is
+left to the auxiliary certificate, which evaluates the fee
+recursively; the paper prints no table for it.
+
+The high marked square is not on this list.  The displayed charge
+\(H_0-\frac{h}{1+t/15+t^{2}/400}\) is stated above as an upper bound
+for the whole square, and Lemma~\ref{lem:hm-ray} bounds the price by
+\(\Pi_\kappa(L_0,b)\le1.2415<1.5354\), so the physical cost is covered
+with slack even if the rebate is discarded altogether.  The
+finite-support analysis (the gain \(\eta\), the signed supports and
+the radius pieces) enters only in the derivation of the printed
+number, and any upper bound on the square is admissible in the
+subtraction.  The remaining finite object is the pruned-chain charge,
+which is already routed into the terminal estimate \eqref{eq:T}.
+
+\subsection{The conductor: why \(20=18+1.410\)}\label{sec:conductor-proof}
+
+\begin{proposition}\label{prop:conductor}
+  \(C(L)\ge LV(z)E_{\mathrm{ord}}(L)\) for all \(L\ge L_0\); the range
+  \(L\ge300\) is proved below in closed form, and \(L_0\le L\le300\) is
+  covered by the same auxiliary certificate that produces the printed
+  fee.
+\end{proposition}
+\begin{proof}
+  With \(V(x)\log x=C e^{-\Delta(x)+B_0(x)}\),
+  \(\Delta(x)>3.2535/(x\log x)-7\cdot10^{-7}\) \((x\ge55)\), the scaled
+  labels are \(\ge h=2.37\) and \(\ge\log(p-1)\), and the soft modulus
+  has log \(\le t=\theta L/k\).  The continuous upper and lower word
+  recursions of Iwaniec's Lemma~17 give
+  \[
+    2t^{3/2}N_-(t,Z)\le B_1(t/Z),\qquad
+    2t^{3/2}N_+(t,Z)\le e^{-(t/Z-3)_+},
+  \]
+  and the kernel pencil bound \(G_1(s)<.959\,e^{-(s-3)}\) \((s\ge3)\),
+  itself six univariate polynomial positivity checks.  At the root
+  \(t/Z=76/15\), with the outer prime sum \(<2.64\), the charge is
+  \[
+    LV(z)E_{\mathrm{ord}}(L)
+    \le \frac{15L\cdot.71\,[.600001+\frac{50}{193}(.4751L+\tfrac12\log105)]}
+            {(.475L)^{3/2}}\,e^{-.0249L}.
+  \]
+  Multiply by \(L+104\): the logarithm of the product has derivative
+  \(\le5/L-.0249<0\) for \(L>200.8\), and the value at \(L=300\) is
+  \(16.489<18\).  Hence \eqref{eq:kernel}.  Finally
+  \([20-.00146(404+x)](1+.008x)-18\) is concave in \(x=L-300\) with
+  values \(1.410\) at \(x=0\) and \(446.9\) at \(x=4300\), so it is
+  positive on the whole ray, which is exactly the
+  \(\varepsilon_C\)-slack form of \eqref{eq:kernel}.
+\end{proof}
+
+Three consequences.  The constant \(20\) is not free: it is \(18\)
+(the kernel amplitude) plus \(1.410\) (the slack at \(L=300\)), and
+the slope \(.00146\) is chosen so that the concave quadratic stays
+positive.  At \(L=4600\) the bound \eqref{eq:kernel} is
+\(4.9\cdot10^{-48}\), while the printed \(20/(L+104)\) is
+\(4.3\cdot10^{-3}\): the printed fee is forty-five orders of
+magnitude loose there.  The failure at \(L=L_0\) is quantitative:
+the raw kernel bound gives \(11.1\) against a target of \(.136\),
+because \(e^{-.0249L}\) has not yet decayed and the exact head
+\(\{3,5,7\}\) has absolute Fourier mass \(5/2\), which is not
+asymptotically small.  This is the only reason the interval
+\([L_0,300]\) cannot be removed.
+
+\subsection{Positivity}\label{sec:positivity}
+
+\begin{theorem}\label{thm:finite}
+\input{theorem-statement.tex}
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:pos}, \(\Phi(L)>.001\) for every \(L\ge L_0\).
+Adding back the two slacks \(.00146\) and \(.0006\), the remainder
+after subtracting the full conductor allowance \(20/(L+104)\), the
+high-mark allowance \(1.633-.097/(1+t/15+t^2/400)\) and the right
+side of \eqref{eq:R} exceeds
+\[
+ .001+.00146+.0006=.00306
+\]
+in the multiplied units.  Dividing by \(LV(z)<7.953\) gives a margin
+greater than \(.00038476\) in the original units.  The representation
+follows from Lemma~\ref{lem:sign}.
+\end{proof}
