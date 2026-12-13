@@ -19,7 +19,7 @@ The Lean statement [Ideal51.first_primes](R051/proof/JPrimes.lean) expresses the
 
 | Location | Contents |
 | --- | --- |
-| [paper](paper) | The signed manuscript and Overleaf source tree at commit `9af1902`. The earlier article is [previous-main.tex](paper/previous-main.tex). |
+| [paper](paper) | The signed manuscript and Overleaf source tree. The earlier article is [previous-main.tex](paper/previous-main.tex). |
 | [R051/proof](R051/proof) | Lean 4.36.0 proof modules, build scripts and pinned dependencies |
 | [R051/validation](R051/validation) | Final statements, replay logs, module digests and validation scripts |
 | [R051/research](R051/research) | Supporting estimates, alternative arguments and early build logs |
