@@ -1,7 +1,5 @@
-# Global Goldbach 1 plus 2
+# The global 1+2 Goldbach conjecture
 
-**A uniform weight for the global 1+2 problem**  
-*Transporting the ordinary and switching estimates*  
 Nero Ziyu Li and Zihao Shen
 
 [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Lean theorem](R051/proof/JPrimes.lean) · [Verification log](R051/validation/statements.log)
